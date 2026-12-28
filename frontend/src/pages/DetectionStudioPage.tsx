@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Badge, LoadingSkeleton, SectionHeader, severityVariant } from "@/components/ui/Primitives";
+import { QualityDiagnosticsCard } from "@/components/ui/QualityDiagnosticsCard";
 import { api, downloadAuthedFile, extractList, mediaUrl } from "@/services/api";
 import type { DetectionJob, Road } from "@/types";
 import { humanize } from "@/utilities/cn";
@@ -274,6 +275,13 @@ export const DetectionStudioPage: React.FC = () => {
                     />
                   )}
                 </div>
+
+                {/* Quality Diagnostics Panel */}
+                <QualityDiagnosticsCard
+                  report={activeImage.quality_report}
+                  perceptualHash={activeImage.perceptual_hash}
+                  isDuplicate={activeImage.is_duplicate_flag}
+                />
 
                 {/* Detection Breakdown Table */}
                 <div className="overflow-x-auto">
