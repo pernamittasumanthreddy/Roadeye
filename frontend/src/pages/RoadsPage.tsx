@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Plus, Search, X } from "lucide-react";
 import { Badge, LoadingSkeleton, SectionHeader } from "@/components/ui/Primitives";
+import { useDebouncedValue } from "@/hooks/useRoadEyeHooks";
 import { api, extractList } from "@/services/api";
 import type { Road, Ward } from "@/types";
 import { humanize } from "@/utilities/cn";
@@ -10,14 +11,15 @@ export const RoadsPage: React.FC = () => {
   const qc = useQueryClient();
   const initialQ = new URLSearchParams(window.location.search).get("q") || "";
   const [search, setSearch] = useState(initialQ);
+  const debouncedSearch = useDebouncedValue(search, 250);
   const [category, setCategory] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
 
   const { data: roads, isLoading } = useQuery({
-    queryKey: ["roads", search, category],
+    queryKey: ["roads", debouncedSearch, category],
     queryFn: async () =>
       extractList<Road>(
-        (await api.get("/roads/", { params: { search: search || undefined, category: category || undefined } })).data
+        (await api.get("/roads/", { params: { search: debouncedSearch || undefined, category: category || undefined } })).data
       ),
   });
 
