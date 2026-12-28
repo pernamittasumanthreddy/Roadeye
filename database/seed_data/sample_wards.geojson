@@ -1,0 +1,26 @@
+{
+  "type": "FeatureCollection",
+  "name": "roadeye_demo_ward_boundaries",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "ward_number": 12, "name": "Banjara Hills", "zone": "Central Zone" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.423, 17.406], [78.448, 17.406], [78.448, 17.423], [78.423, 17.423], [78.423, 17.406]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_number": 14, "name": "Jubilee Hills", "zone": "West Zone" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.395, 17.423], [78.421, 17.423], [78.421, 17.439], [78.395, 17.439], [78.395, 17.423]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_number": 25, "name": "Gachibowli", "zone": "West Zone" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.334, 17.426], [78.366, 17.426], [78.366, 17.452], [78.334, 17.452], [78.334, 17.426]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "ward_number": 31, "name": "Ameerpet", "zone": "Central Zone" },
+      "geometry": { "type": "Polygon", "coordinates": [[[78.436, 17.431], [78.459, 17.431], [78.459, 17.448], [78.436, 17.448], [78.436, 17.431]]] }
+    }
+  ]
+}
