@@ -83,3 +83,20 @@ class InspectionViewSet(viewsets.ModelViewSet):
             inspection.summary = request.data["summary"]
         inspection.save()
         return Response(InspectionSerializer(inspection).data)
+
+    @action(detail=False, methods=["get"])
+    def checklist_template(self, request):
+        """Standardized IRC:82-aligned pavement inspection checklist template."""
+        return Response(
+            {
+                "standard": "IRC:82 Pavement Maintenance Guidelines",
+                "items": [
+                    {"key": "surface_potholes", "label": "Pothole presence & depth taped (cm)", "required": True},
+                    {"key": "cracking_pattern", "label": "Crack orientation & fatigue mesh noted", "required": True},
+                    {"key": "shoulder_condition", "label": "Edge drop-off & kerb drainage checked", "required": True},
+                    {"key": "waterlogging_risk", "label": "Standing water / camber slope verified", "required": True},
+                    {"key": "markings_visibility", "label": "Zebra crossings & lane paint visibility", "required": False},
+                    {"key": "safety_signage", "label": "Hazard signage / cones placed if critical", "required": True},
+                ],
+            }
+        )
