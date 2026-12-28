@@ -1,0 +1,66 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+*.sqlite3
+backend/media/uploads/*
+backend/media/processed/*
+backend/media/reports/*
+backend/media/evidence/*
+backend/media/complaints/*
+!backend/media/.gitkeep
+backend/staticfiles/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.pem
+*.key
+
+# AI Weights / Large Datasets
+*.pt
+*.pth
+*.onnx
+*.h5
+ai_engine/datasets/raw/*
+ai_engine/model_registry/artifacts/*.joblib
+!ai_engine/datasets/.gitkeep
+!ai_engine/model_registry/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
