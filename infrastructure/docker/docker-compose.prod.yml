@@ -1,0 +1,21 @@
+# Production override for RoadEye Docker Compose stack.
+# Usage: docker compose -f docker-compose.yml -f infrastructure/docker/docker-compose.prod.yml up -d
+
+services:
+  backend:
+    restart: always
+    environment:
+      DJANGO_DEBUG: "false"
+      ROADEYE_DEMO_MODE: "false"
+    env_file:
+      - ../../.env
+
+  worker:
+    restart: always
+    env_file:
+      - ../../.env
+
+  frontend:
+    restart: always
+    ports:
+      - "80:80"
