@@ -175,3 +175,16 @@ class WorkOrderViewSet(viewsets.ModelViewSet):
             uploaded_by=request.user,
         )
         return Response(RepairEvidenceSerializer(ev, context={"request": request}).data, status=status.HTTP_201_CREATED)
+
+    @action(detail=False, methods=["get"])
+    def overdue(self, request):
+        """List open work orders past their target completion date for SLA escalation."""
+        today = timezone.now().date()
+        qs = self.get_queryset().exclude(status="closed").filter(target_completion_date__lt=today)
+        return Response(
+            {
+                "as_of": str(today),
+                "overdue_count": qs.count(),
+                "results": WorkOrderSerializer(qs, many=True).data,
+            }
+        )
