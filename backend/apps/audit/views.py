@@ -3,9 +3,14 @@ from django.db import connection
 from rest_framework import permissions, serializers, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from utilities.permissions import IsAdminOrReadOnly
+from utilities.permissions import ADMIN_ROLES, IsAdminOrReadOnly, user_has_role
 
 from apps.audit.models import AuditLog, ErrorLog, SystemSetting
+
+
+class IsAdminOnly(permissions.BasePermission):
+    def has_permission(self, request, view) -> bool:
+        return user_has_role(request.user, ADMIN_ROLES)
 
 
 class AuditLogSerializer(serializers.ModelSerializer):
@@ -31,7 +36,7 @@ class SystemSettingSerializer(serializers.ModelSerializer):
 class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = AuditLog.objects.select_related("user").all()
     serializer_class = AuditLogSerializer
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [IsAdminOnly]
     filterset_fields = ["resource_type", "status_code"]
     search_fields = ["action", "user__email"]
 
@@ -39,7 +44,7 @@ class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
 class ErrorLogViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = ErrorLog.objects.all()
     serializer_class = ErrorLogSerializer
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [IsAdminOnly]
 
 
 class SystemSettingViewSet(viewsets.ModelViewSet):

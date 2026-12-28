@@ -22,6 +22,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from utilities.base import validate_image_upload, validate_video_upload
 from utilities.permissions import IsFieldOrAbove
+from utilities.security import verify_image_magic_bytes
 
 from ai_engine.constants import DEFECT_CLASSES
 from ai_engine.inference.service import RoadEyeInferenceService
@@ -67,6 +68,7 @@ def run_image_analysis(
         confidence_threshold=confidence_threshold,
     )
     raw_bytes = uploaded_file.read()
+    verify_image_magic_bytes(raw_bytes)
     output, enhanced_jpg, annotated_jpg = service.analyze_image(raw_bytes, confidence_threshold=confidence_threshold)
 
     # Duplicate check against recent uploads using perceptual dHash Hamming distance <= 6
