@@ -1,0 +1,22 @@
+name: RoadEye Security & Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  secret-hygiene-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for accidental private keys or .env files
+        run: |
+          if git ls-files | grep -E '^\.env$|\.pem$|\.key$'; then
+            echo "ERROR: Sensitive environment or key file tracked in git!"
+            exit 1
+          fi
+          echo "No tracked .env or private key files found."
+      - name: Audit Python syntax across backend and AI engine
+        run: python -m compileall -q backend ai_engine
