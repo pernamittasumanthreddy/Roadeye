@@ -179,3 +179,19 @@ class ComplaintViewSet(viewsets.ModelViewSet):
             complaint.public_response_note = request.data["public_response_note"]
         complaint.save()
         return Response(PublicComplaintAdminSerializer(complaint).data)
+
+    @action(detail=False, methods=["get"])
+    def sla_summary(self, request):
+        """Return active complaint SLA breakdown by status and age > 7 days."""
+        cutoff = timezone.now() - timezone.timedelta(days=7)
+        qs = self.get_queryset()
+        open_qs = qs.exclude(status__in=["resolved", "closed"])
+        return Response(
+            {
+                "total": qs.count(),
+                "open": open_qs.count(),
+                "aged_over_7_days": open_qs.filter(created_at__lt=cutoff).count(),
+                "duplicates_flagged": qs.filter(possible_duplicate_of__isnull=False).count(),
+                "resolved_or_closed": qs.filter(status__in=["resolved", "closed"]).count(),
+            }
+        )
