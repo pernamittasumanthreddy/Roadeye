@@ -69,6 +69,14 @@ export const RoadsPage: React.FC = () => {
     },
   });
 
+  const recalcHealth = useMutation({
+    mutationFn: (roadId: string) => api.post(`/roads/${roadId}/recalculate_health/`),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["roads"] });
+      void qc.invalidateQueries({ queryKey: ["dashboard-overview"] });
+    },
+  });
+
   return (
     <div className="space-y-5">
       <SectionHeader
@@ -123,6 +131,7 @@ export const RoadsPage: React.FC = () => {
                   <th className="p-3.5 font-semibold">Health Index</th>
                   <th className="p-3.5 font-semibold">Defects</th>
                   <th className="p-3.5 font-semibold">Traffic/day</th>
+                  <th className="p-3.5 font-semibold text-right">Health Sync</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--re-border)]">
@@ -163,6 +172,15 @@ export const RoadsPage: React.FC = () => {
                       </Badge>
                     </td>
                     <td className="p-3.5 whitespace-nowrap">{r.daily_traffic_estimate.toLocaleString("en-IN")}</td>
+                    <td className="p-3.5 text-right whitespace-nowrap">
+                      <button
+                        onClick={() => recalcHealth.mutate(r.id)}
+                        disabled={recalcHealth.isPending}
+                        className="px-2.5 py-1 rounded-full border border-[var(--re-border)] hover:border-[#C8794B] text-[10px] font-semibold text-[#102B20] dark:text-[#F5F2E9] disabled:opacity-50"
+                      >
+                        Recalculate
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
